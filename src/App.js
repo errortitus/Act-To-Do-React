@@ -1,25 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import {useState} from "react";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import ActToDo from "./Act-To-Do";
 
-function App() {
+const App = () => {
+  const [userArr, setuserArr] = useState([
+    { username: "Titus", password: "TITUS123" },
+  ]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="" element={<Login userArr={userArr} setuserArr={setuserArr}/>}></Route>
+          <Route path="/signup" element={<Signup userArr={userArr} setuserArr={setuserArr}/>}></Route>
+          <Route path="/landing" element={<ActToDo/>}></Route>
+        </Routes>
+      </BrowserRouter>
+    </>
   );
-}
+};
 
 export default App;
